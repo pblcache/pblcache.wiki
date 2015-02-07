@@ -1,9 +1,9 @@
 ## Contents
-* [[wiki | Pblcache Wiki]]
-* [[Overview | Overview]]
+* [Home](wiki)
+* [Overview](Overview)
 
 ## Usage Guides
-* [[pblio-usage | pblio Usage Guide]]
+* **TBD**
 
 ## Developer's Guide
 * **TBD**
