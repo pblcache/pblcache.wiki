@@ -1,5 +1,5 @@
 ## Contents
-* [[Home | Pblcache Wiki]]
+* [[wiki | Pblcache Wiki]]
 * [[Overview | Overview]]
 
 ## Usage Guides
