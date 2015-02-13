@@ -1,0 +1,194 @@
+# Pblio
+
+## Overview
+[The Storage Performance Council](http://www.storageperformance.org/) created a benchmark which uses a synthetic
+OLTP workload to stress storage systems. This benchmark is used by many storage
+vendors to determine the maximum number of IOPS their systems can manage before
+having a mean response latency of 30 milliseconds or greater.
+
+More information and storage system tests results can be found [SPC1 Results](http://www.storageperformance.org/results/benchmark_results_spc1_active).
+
+NetApp created an open source version of the SPC-1C workload generator and
+published a [paper](http://ieeexplore.ieee.org/xpl/login.jsp?tp=&arnumber=1526014&url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D1526014) describing its architecture. The sources from NetApp
+only describe where, when, and how much data should be written, but it needs
+an IO generator to actually send and receive data from the storage devices.
+
+Pblio uses the NetApp open source SPC workload generator as the basis for its
+benchmark.
+
+## Benchmark
+
+### Application Storage Units
+Pblio requires the storage system to be logically divided into three
+application storage units (ASUs). Each ASU has different I/O characteristics and
+requirements. ASU1, called _Data Store_, must be 45% of the total storage and
+will be used for read and write I/O. ASU2, called the _User Store_, must also be
+45% of the total storage and will be used for read and write I/O. ASU3, called
+_Log_, must be 10% of the total storage and will only be used for sequential
+writes. Each ASU can be composed of a single or multiple files or raw devices.
+For simplicity, if any of the objects are larger than needed, pblio will
+automatically adjust the usable storage size of each object so as to comply
+with the ASU size requirements.
+
+### Business Scaling Units
+Business scaling units (BSUs), where every BSU equals 50 IOPS, are used by
+pblio to determine how many IOPS to expect from the storage system. Pblio will
+use this value to test if the storage system can handle the requested number of
+IOPS with a total latency of less than 30 ms.
+
+## Usage Guide
+
+### Running Pblio
+Sometimes the best way to learn is by trying it out. First we need to download
+pblio from [Releases][s]. There are no dependencies (thanks to Go!).
+
+Create a file for each ASU. In the example below, we create file1 and file2 to
+be 45MB as they are 45% of the total storage. File3 is set to 10MB or 10% of
+total size.
+
+```
+$ fallocate -l 45MiB file1
+$ fallocate -l 45MiB file2
+$ fallocate -l 10MiB file3
+```
+
+Once the files are created, we can then run pblio:
+
+```
+$ ./pblio -asu1=file1 -asu2=file2 -asu3=file3 -runlen=30 -bsu=2
+-----
+pblio
+-----
+Cache   : None
+ASU1    : 0.04 GB
+ASU2    : 0.04 GB
+ASU3    : 0.01 GB
+BSUs    : 2
+Contexts: 1
+Run time: 30 s
+-----
+Avg IOPS:98.63  Avg Latency:0.2895 ms
+
+```
+
+From the output above, the benchmark will run for 30 seconds, BSU was
+set to 2, therefore 100 IOPS will be sent, and the average total latency for
+was found to be 289.5 microseconds.
+
+### Enabling pblcache in pblio
+Now, we can create another example run, but this time with the pblcache enabled.
+
+```
+$ fallocate -l 10MiB mycache
+$ ./pblio -asu1=file1 -asu2=file2 -asu3=file3 -runlen=30 -bsu=2 -cache=mycache
+-----
+pblio
+-----
+Cache   : mycache (New)
+C Size  : 0.01 GB
+ASU1    : 0.04 GB
+ASU2    : 0.04 GB
+ASU3    : 0.01 GB
+BSUs    : 2
+Contexts: 1
+Run time: 30 s
+-----
+Avg IOPS:98.63  Avg Latency:0.2573 ms                        
+
+Read Hit Rate: 0.4457
+Invalidate Hit Rate: 0.6764
+Read hits: 1120
+Invalidate hits: 347
+Reads: 2513
+Insertions: 1906
+Evictions: 0
+Invalidations: 513
+== Log Information ==
+Ram Hit Rate: 1.0000
+Ram Hits: 1120
+Buffer Hit Rate: 0.0000
+Buffer Hits: 0
+Storage Hits: 0
+Wraps: 1
+Segments Skipped: 0
+Mean Read Latency: 0.00 usec
+Mean Segment Read Latency: 4396.77 usec
+Mean Write Latency: 1162.58 usec
+
+```
+
+When the run finishes, it the final statistics are shown. A file called (by
+default) cache.pbl is created which holds the cache metadata.  Running pblio
+again will notice that cache.pbl is there and load it:
+
+```
+$ ./pblio.go -asu1=file1 -asu2=file2 -asu3=file3 -runlen=30 -bsu=2 -cache=mycache
+-----
+pblio
+-----
+Cache   : mycache (Loaded)
+C Size  : 0.01 GB
+ASU1    : 0.04 GB
+ASU2    : 0.04 GB
+ASU3    : 0.01 GB
+BSUs    : 2
+Contexts: 1
+Run time: 30 s
+-----
+Avg IOPS:98.64  Avg Latency:3.6283 ms                        
+
+Read Hit Rate: 1.0000
+Invalidate Hit Rate: 1.0000
+Read hits: 2513
+Invalidate hits: 513
+Reads: 2513
+Insertions: 513
+Evictions: 0
+Invalidations: 513
+== Log Information ==
+Ram Hit Rate: 1.0000
+Ram Hits: 2513
+Buffer Hit Rate: 0.0000
+Buffer Hits: 0
+Storage Hits: 0
+Wraps: 1
+Segments Skipped: 0
+Mean Read Latency: 0.00 usec
+Mean Segment Read Latency: 24755.33 usec
+Mean Write Latency: 1174.28 usec
+```
+
+### Statistics
+Pblio saves benchmark data in a file (default pblio.data) as JSON format.  
+
+
+### Help Screen
+
+```
+Usage of pblio:
+  -asu1="": 
+    ASU1 - Data Store. Comma separated list of devices
+  -asu2="": 
+    ASU2 - User Store. Comma separated list of devices
+  -asu3="": 
+    ASU3 - Log. Comma separated list of devices
+  -bsu=50: 
+    Number of BSUs (Business Scaling Units).
+    Each BSU requires 50 IOPs from the back end storage
+  -cache="": 
+    Cache device
+  -cachemeta="cache.pbl": 
+    Persistent cache metadata location
+  -cpuprofile=false: 
+    Create a Go cpu profile for analysis
+  -data="pblio.data": 
+    Stats file
+  -dataperiod=60: 
+    Number of seconds per data collected and saved in the stats file
+  -directio=true: 
+    Use O_DIRECT on ASU files
+  -runlen=300: 
+    Benchmark run time length in seconds
+exit status 2
+
+```
