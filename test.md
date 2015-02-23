@@ -1,1 +1,0 @@
-![image](images/gluster_bricks.png)
