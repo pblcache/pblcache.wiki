@@ -1,9 +1,12 @@
 # Pblio
 
 ## Table of Contents
-* [Overview](#Overview)
-* [Benchmark](#Benchmark)
-* [Usage Guide](#Usage_Guide)
+* [Overview](#0verview)
+* [Benchmark](#benchmark)
+* [Usage Guide](#usage-guide)
+    * [Quick Start](#quick-start)
+    * [Running the benchmark](#running-the-benchmark)
+* [Help](#help-screen)
 
 
 ## Overview
@@ -44,7 +47,8 @@ IOPS with a total latency of less than 30 ms.
 
 ## Usage Guide
 
-### Running Pblio
+### Quick Start
+
 Sometimes the best way to learn is by trying it out. First we need to download
 pblio from [Releases][s]. There are no dependencies (thanks to Go!).
 
@@ -81,7 +85,7 @@ From the output above, the benchmark will run for 30 seconds, BSU was
 set to 2, therefore 100 IOPS will be sent, and the average total latency for
 was found to be 289.5 microseconds.
 
-### Enabling pblcache in pblio
+#### Enabling pblcache in pblio
 Now, we can create another example run, but this time with the pblcache enabled.
 
 ```
@@ -164,11 +168,11 @@ Mean Segment Read Latency: 24755.33 usec
 Mean Write Latency: 1174.28 usec
 ```
 
-### Statistics
+#### Statistics
 Pblio saves benchmark data in a file (default pblio.data) as JSON format.  
 
 
-### Help Screen
+## Help Screen
 
 ```
 Usage of pblio:
