@@ -8,7 +8,6 @@
     * [Running the benchmark](#running-the-benchmark)
 * [Help](#help-screen)
 
-
 ## Overview
 [The Storage Performance Council](http://www.storageperformance.org/) created a benchmark which uses a synthetic
 [OLTP](http://en.wikipedia.org/wiki/Online_transaction_processing) workload to stress storage systems. This benchmark is used by many storage
