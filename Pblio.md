@@ -48,11 +48,11 @@ IOPS with a total latency of less than 30 ms.
 
 ### Quick Start
 
-Sometimes the best way to learn is by trying it out. First we need to download
-pblio from [Releases][s]. There are no dependencies (thanks to Go!).
+Sometimes the best way to learn is by trying it out. First you need to download
+pblio from [Pblcache Releases](https://github.com/pblcache/pblcache/releases). There are no dependencies (thanks to Go!).
 
-Create a file for each ASU. In the example below, we create file1 and file2 to
-be 45MB as they are 45% of the total storage. File3 is set to 10MB or 10% of
+Create a file for each ASU. In the example below, you will create `file1` and`file2` to
+be 45MB as they are 45% of the total storage. `file3` is set to 10MB or 10% of
 total size.
 
 ```
@@ -61,10 +61,11 @@ $ fallocate -l 45MiB file2
 $ fallocate -l 10MiB file3
 ```
 
-Once the files are created, we can then run pblio:
+Once the files are created, you can then run pblio:
 
 ```
-$ ./pblio -asu1=file1 -asu2=file2 -asu3=file3 -runlen=30 -bsu=2
+$ ./pblio -asu1=file1 -asu2=file2 -asu3=file3 \
+          -runlen=30 -bsu=2
 -----
 pblio
 -----
@@ -77,11 +78,10 @@ Contexts: 1
 Run time: 30 s
 -----
 Avg IOPS:98.63  Avg Latency:0.2895 ms
-
 ```
 
-From the output above, the benchmark will run for 30 seconds, BSU was
-set to 2, therefore 100 IOPS will be sent, and the average total latency for
+From the output above, the benchmark will run for 30 seconds. The value of BSU was
+set to 2, therefore 100 IOPS will be requested from the storage system, and the average total latency for
 was found to be 289.5 microseconds.
 
 #### Enabling pblcache in pblio
@@ -89,7 +89,8 @@ Now, we can create another example run, but this time with the pblcache enabled.
 
 ```
 $ fallocate -l 10MiB mycache
-$ ./pblio -asu1=file1 -asu2=file2 -asu3=file3 -runlen=30 -bsu=2 -cache=mycache
+$ ./pblio -asu1=file1 -asu2=file2 -asu3=file3 \
+          -runlen=30 -bsu=2 -cache=mycache
 -----
 pblio
 -----
@@ -123,15 +124,15 @@ Segments Skipped: 0
 Mean Read Latency: 0.00 usec
 Mean Segment Read Latency: 4396.77 usec
 Mean Write Latency: 1162.58 usec
-
 ```
 
 When the run finishes, it the final statistics are shown. A file called (by
-default) cache.pbl is created which holds the cache metadata.  Running pblio
-again will notice that cache.pbl is there and load it:
+default) `cache.pbl` is created which holds the cache metadata.  Running pblio
+again will notice that `cache.pbl` is there and load it:
 
 ```
-$ ./pblio.go -asu1=file1 -asu2=file2 -asu3=file3 -runlen=30 -bsu=2 -cache=mycache
+$ ./pblio.go -asu1=file1 -asu2=file2 -asu3=file3 \
+             -runlen=30 -bsu=2 -cache=mycache
 -----
 pblio
 -----
