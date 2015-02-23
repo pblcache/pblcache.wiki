@@ -84,6 +84,18 @@ From the output above, the benchmark will run for 30 seconds. The value of BSU w
 set to 2, therefore 100 IOPS will be requested from the storage system, and the average total latency for
 was found to be 289.5 microseconds.
 
+Pblio also supports multiple devices per ASU.  Here is an example of using pblio with 12 raw disks:
+
+```
+$ ./pblio -asu1=/dev/sdb,/dev/sdc,/dev/sdd,/dev/sde \
+          -asu2=/dev/sdf,/dev/sdg,/dev/sdh,/dev/sdi \
+          -asu3=/dev/sdj,/dev/sdk,/dev/sdl,/dev/sdm \
+          -runlen=30 -bsu=2
+...
+```
+
+> NOTE: pblio will write to the devices given which will overwrite any saved data on the device.
+
 #### Enabling pblcache in pblio
 Now, we can create another example run, but this time with the pblcache enabled.
 
@@ -169,7 +181,7 @@ Mean Write Latency: 1174.28 usec
 ```
 
 #### Statistics
-Pblio saves benchmark data in a file (default pblio.data) as JSON format.  
+Pblio saves benchmark data in a file (default `pblio.data`) as JSON format.  
 
 
 ## Help Screen
