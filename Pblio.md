@@ -2,7 +2,7 @@
 
 ## Overview
 [The Storage Performance Council](http://www.storageperformance.org/) created a benchmark which uses a synthetic
-OLTP workload to stress storage systems. This benchmark is used by many storage
+[OLTP](http://en.wikipedia.org/wiki/Online_transaction_processing) workload to stress storage systems. This benchmark is used by many storage
 vendors to determine the maximum number of IOPS their systems can manage before
 having a mean response latency of 30 milliseconds or greater.
 
