@@ -1,14 +1,15 @@
 # Pblio
 
 ## Table of Contents
-* [Overview](#0verview)
-* [Benchmark](#benchmark)
+* [Introduction](#introduction)
+    * [Application Storage Units](#application-storage-units)
+    * [Business Scaling Units](#business-scaling-units)
 * [Usage Guide](#usage-guide)
     * [Quick Start](#quick-start)
-    * [Running the benchmark](#running-the-benchmark)
+    * [Running The Benchmark](#running-the-benchmark)
 * [Help](#help-screen)
 
-## Overview
+## Introduction
 [The Storage Performance Council](http://www.storageperformance.org/) created a benchmark which uses a synthetic
 [OLTP](http://en.wikipedia.org/wiki/Online_transaction_processing) workload to stress storage systems. This benchmark is used by many storage
 vendors to determine the maximum number of IOPS their systems can manage before
@@ -23,8 +24,6 @@ an IO generator to actually send and receive data from the storage devices.
 
 Pblio uses the NetApp open source SPC workload generator as the basis for its
 benchmark.
-
-## Benchmark
 
 ### Application Storage Units
 Pblio requires the storage system to be logically divided into three
@@ -196,9 +195,13 @@ Here are some sample graphs for a 24-hour benchmark run:
 ![total_latency](images/sample_tlat.png)
 ![readhit](images/sample_readhit.png)
 
+## Running The Benchmark
+
+
 ## Help Screen
 
 ```
+$ ./pblio -help
 Usage of pblio:
   -asu1="": 
     ASU1 - Data Store. Comma separated list of devices
