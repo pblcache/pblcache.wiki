@@ -7,7 +7,7 @@
 * [Usage Guide](#usage-guide)
     * [Quick Start](#quick-start)
     * [Running The Benchmark](#running-the-benchmark)
-* [Help](#help-screen)
+* [Help Screen](#help-screen)
 
 ## Introduction
 [The Storage Performance Council](http://www.storageperformance.org/) created a benchmark which uses a synthetic
@@ -196,7 +196,11 @@ Here are some sample graphs for a 24-hour benchmark run:
 ![readhit](images/sample_readhit.png)
 
 ## Running The Benchmark
+To run pblio you will need to plan out how you will be benchmarking your storage system.  It is normally a good idea to set each of the ASUs be on different devices, especially ASU3, since it will only be receiving writes.
 
+Once you have configured your storage system and are ready to run pblio, you should run pblio against your storage system as long as needed to warmup the storage cache.  You may want to use a BSU value of 10 and adjust accordingly. In my runs, I needed to run pblio for 24 hours to warmup pblcache before starting to test for IOPS capacity.
+
+After you are satisfied that the system has been warmed up, you can now start testing.  Starting at BSU=1, run pblio against your system for 10 minutes.  Repeat, increasing BSU by one each time, until the latency is greater than 30 ms.  The value of BSU which causes the storage system to have a total latency larger than 30 ms is the maximum number of IOPS maintained for your system for this workload.
 
 ## Help Screen
 
