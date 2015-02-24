@@ -50,6 +50,8 @@ IOPS with a total latency of less than 30 ms.
 Sometimes the best way to learn is by trying it out. First you need to download
 pblio from [Pblcache Releases](https://github.com/pblcache/pblcache/releases). There are no dependencies (thanks to Go!).
 
+First you will be using pblio without using pblcache.  Pblio can be run with or without pblcache.  
+
 Create a file for each ASU. In the example below, you will create `file1` and`file2` to
 be 45MB as they are 45% of the total storage. `file3` is set to 10MB or 10% of
 total size.
