@@ -191,6 +191,9 @@ Where `pblio.data` is the statistics file created by the pblio benchmark.  You m
 
 Here are some sample graphs:
 
+![total_latency](images/sample_tlat.png)
+![readhit](images/sample_readhit.png)
+
 ## Help Screen
 
 ```
