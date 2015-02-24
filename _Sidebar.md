@@ -1,15 +1,7 @@
-#### Contents
+**Contents**
 * [Home](https://github.com/pblcache/pblcache/wiki)
-* [[Overview|Overview]]
+* [Overview](Overview)
 
-#### Usage Guides
+**Guides**
 * [Pblio](Pblio)
-
-#### Developer's Guide
-* **TBD**
-
-#### Performance
-* TBD
-
-#### FAQ
-* coming soon
+* Dev Guide
