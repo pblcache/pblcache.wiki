@@ -191,7 +191,7 @@ $ ./pblioplot.py pblio.data
 
 Where `pblio.data` is the statistics file created by the pblio benchmark.  You may need to adjust `pblioplot.py` if you have changed the _dataperiod_ time in `pblio`.
 
-Here are some sample graphs:
+Here are some sample graphs for a 24-hour benchmark run:
 
 ![total_latency](images/sample_tlat.png)
 ![readhit](images/sample_readhit.png)
