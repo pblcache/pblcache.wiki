@@ -183,6 +183,8 @@ Mean Write Latency: 1174.28 usec
 #### Statistics
 Pblio saves benchmark data in a file (default `pblio.data`) as JSON format. You can use the file `pblioplot.py` located in `apps/pblio` to create graphs using [RRDtool](http://oss.oetiker.ch/rrdtool/) as follows:
 
+> NOTE: You will need to install `rrdtool` to use `pblioplot.py`
+
 ```
 $ ./pblioplot.py pblio.data
 ```
