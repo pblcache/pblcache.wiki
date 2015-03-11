@@ -1,9 +1,9 @@
 # Overview
 
 Pblcache is an open source project to provide applications with a persistent,
-look-aside, block based cache based on the Mercury paper.
+look-aside, block based cache based on the [Mercury paper](http://storageconference.us/2012/Papers/04.Flash.1.Mercury.pdf).
 
-![pblcache_architecture](images/pblcache_arch.png)
+![test](https://github.com/pblcache/pblcache/wiki/images/pblcache_arch.png)
 
 Pblcache architecture is composed of the following:
 
@@ -19,4 +19,3 @@ applications which use pblcache.
 
 * [pblio](Pblio): An OLTP Enterprise benchmark tool
 * [pblcached](Pblcached): A QEMU shared cache
-
