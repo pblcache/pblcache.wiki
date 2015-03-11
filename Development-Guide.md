@@ -1,4 +1,3 @@
-# Development Guide
 Pblcache is written in Go and if you are new to go, it is *highly* encouraged to take [A Tour of Go](http://tour.golang.org/welcome/1).
 
 ### Setup
