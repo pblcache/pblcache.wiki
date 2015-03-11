@@ -2,6 +2,6 @@
 * [Home](https://github.com/pblcache/pblcache/wiki)
 * [Overview](Overview)
 
-**Guides**
+**Pbl Apps**
 * [Pblio](Pblio)
-* Dev Guide
+* [Pblcached](Pblcached)
