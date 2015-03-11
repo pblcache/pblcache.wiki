@@ -18,7 +18,7 @@ For more information about working with Github and Go please visit [blog.campoy.
 
 ### Workflow
 
-Here is a guide on how to work on a new patch called *hellopatch*:
+Here is a guide on how to work on a new patch.  In this example, we will work on a patch called *hellopatch*:
 
 1. `git checkout master`
 1. `git pull`
@@ -28,6 +28,6 @@ Do you work here and commit.  Once you are read to push, you will type the follo
 
 1. `git push github hellopatch`
 
-If you have enable [Travis CI](https://travis-ci.org), then the patch will be checked automatically from your repo.  When you are satisfied, you may then go to your repo in GitHub.com create a pull request.
+If you have enabled [Travis CI](https://travis-ci.org) on your repo, then the patch will be checked automatically.  When you are satisfied, you may then go to your repo in GitHub.com create a pull request.
 
 
