@@ -11,7 +11,7 @@
 
 ## Introduction
 Pblio is a synthetic
-[OLTP](http://en.wikipedia.org/wiki/Online_transaction_processing) enterprise workload to stress storage systems. This benchmark will stress a storage
+[OLTP](http://en.wikipedia.org/wiki/Online_transaction_processing) enterprise workload used to stress storage systems. This benchmark will stress a storage
 system to determine the maximum number of IOPS it can manage before
 having a mean response latency of 30 milliseconds or greater.
 
