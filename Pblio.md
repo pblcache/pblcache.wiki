@@ -10,20 +10,13 @@
 * [Help Screen](#help-screen)
 
 ## Introduction
-[The Storage Performance Council](http://www.storageperformance.org/) created a benchmark which uses a synthetic
-[OLTP](http://en.wikipedia.org/wiki/Online_transaction_processing) workload to stress storage systems. This benchmark is used by many storage
-vendors to determine the maximum number of IOPS their systems can manage before
+Pblio is a synthetic
+[OLTP](http://en.wikipedia.org/wiki/Online_transaction_processing) enterprise workload to stress storage systems. This benchmark will stress a storage
+system to determine the maximum number of IOPS it can manage before
 having a mean response latency of 30 milliseconds or greater.
 
-More information and storage system tests results can be found [SPC1 Results](http://www.storageperformance.org/results/benchmark_results_spc1_active).
-
-NetApp created an open source version of the SPC-1C workload generator and
-published a [paper](http://ieeexplore.ieee.org/xpl/login.jsp?tp=&arnumber=1526014&url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D1526014) describing its architecture. The sources from NetApp
-only describe where, when, and how much data should be written, but it needs
-an IO generator to actually send and receive data from the storage devices.
-
-Pblio uses the NetApp open source SPC workload generator as the basis for its
-benchmark.
+Pblio uses the open source NetApp workload generator described in their published [paper](http://ieeexplore.ieee.org/xpl/login.jsp?tp=&arnumber=1526014&url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D1526014). The workload generator from NetApp only describes where, when, and how much data should be written, but it needs
+pblio to actually send and receive data from the storage devices.
 
 ### Application Storage Units
 Pblio requires the storage system to be logically divided into three
