@@ -23,10 +23,19 @@ Here is a guide on how to work on a new patch.  In this example, we will work on
 1. `git pull`
 1. `git checkout -b hellopatch`
 
-Do you work here and commit.  Once you are read to push, you will type the following:
+Do you work here and commit.  Make sure to add unit tests to test your work.  To run the unit tests, you can type `go test -v ./...` from the top of the tree.  Once you are read to push, you will type the following:
 
 1. `git push github hellopatch`
 
 If you have enabled [Travis CI](https://travis-ci.org) on your repo, then the patch will be checked automatically.  When you are satisfied, you may then go to your repo in GitHub.com create a pull request.
 
+### Building Pbl Applications
+
+To build a pbl application, go to the application you which to build, and type `go build`.  For example to build `pblio`, you would do the following:
+
+```
+$ cd apps/pblio
+$ go build
+$ ./pblio -help
+```
 
