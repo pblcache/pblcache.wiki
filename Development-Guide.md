@@ -12,7 +12,7 @@ Pblcache is written in Go and if you are new to go, it is *highly* encouraged yo
 Now you need to setup your repo where you will be pushing your changes into:
 
 1. `git remote add github <<your forked github repo information>>`
-1. `git fetch githbub`
+1. `git fetch github`
 
 For more information about working with Github and Go please visit [blog.campoy.cat](http://blog.campoy.cat/2014/03/github-and-go-forking-pull-requests-and.html).
 
